@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Twin Christine Andrei</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --neon-green: #39FF14;
+            --dark-bg: #0a0a0a;
+            --electric-red: #ff003c;
+            --grain: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            --pulse-speed: 3s;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--dark-bg);
+            background-image: var(--grain);
+            font-family: 'Special Elite', serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Background Heart */
+        #bg-heart-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            z-index: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .heart-svg {
+            fill: var(--neon-green);
+            filter: blur(15px);
+            animation: heartPulse var(--pulse-speed) infinite alternate ease-in-out;
+        }
+
+        @keyframes heartPulse {
+            from { transform: scale(1); opacity: 0.6; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+
+        #proposal-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--neon-green);
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            font-weight: bold;
+            text-shadow: 2px 2px 0px var(--electric-red);
+        }
+
+        .sub-text {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* FIXED: See-thru box */
+        .highlight-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--neon-green);
+            background: transparent; /* See-thru */
+            padding: 8px 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .icon-small {
+            width: 24px;
+            height: 24px;
+            fill: var(--neon-green);
+            filter: drop-shadow(0 0 5px var(--neon-green));
+        }
+
+        #comment-text {
+            color: white;
+            font-size: 1.2rem;
+            min-height: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            z-index: 15;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            height: 180px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 45px;
+            font-family: 'Special Elite', serif;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: 3px solid white;
+            background: rgba(0,0,0,0.5); /* Semi-transparent button */
+            color: white;
+            text-transform: uppercase;
+            box-shadow: 5px 5px 0px var(--neon-green);
+            transition: 0.2s;
+            backdrop-filter: blur(2px);
+        }
+
+        button:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0px 0px 0px transparent;
+            transform: translate(5px, 5px);
+        }
+
+        #yesBtn { border-color: var(--neon-green); color: var(--neon-green); }
+        #noBtn { border-color: var(--electric-red); color: var(--electric-red); box-shadow: 5px 5px 0px var(--electric-red); }
+
+        .hidden { display: none !important; }
+
+        /* FIXED: See-thru success card */
+        #success-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 85%;
+            z-index: 20;
+            border: 4px solid var(--neon-green);
+            background: rgba(0, 0, 0, 0.4); /* Transparent black */
+            padding: 40px;
+            box-shadow: 15px 15px 0px var(--electric-red);
+            backdrop-filter: blur(4px);
+        }
+
+        #typewriter-text {
+            color: var(--neon-green);
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            line-height: 1.5;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+
+        .sunflower { position: absolute; bottom: -300px; z-index: 5; transition: bottom 2.5s cubic-bezier(0.19, 1, 0.22, 1); display: flex; flex-direction: column; align-items: center; }
+        .flower-svg { width: 120px; height: 120px; filter: contrast(1.5) drop-shadow(0 0 10px var(--neon-green)); animation: jitter 0.1s infinite; }
+        .stem { width: 10px; background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+        .particle { position: absolute; color: var(--neon-green); pointer-events: none; animation: floatUp linear forwards; z-index: 2; font-weight: bold; }
+
+        @keyframes jitter { 0% { transform: translate(0,0); } 50% { transform: translate(1px, -1px); } 100% { transform: translate(-1px, 1px); } }
+        @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-heart-container">
+        <svg class="heart-svg" viewBox="0 0 32 29.6">
+            <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+    </div>
+
+    <div id="proposal-view">
+        <h1>Hi Twin! Will you be my Valentine's date, please?</h1>
+        <div class="sub-text">
+            Please be my 
+            <div class="highlight-box">
+                "ISANG ANGHEL"
+                <svg class="icon-small" viewBox="0 0 32 29.6"><path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg>
+                <svg class="icon-small" viewBox="0 0 32 32"><path d="M25,3L7,19h10l-2,11L30,13H18L25,3z"/></svg>
+            </div>
+        </div>
+        <p id="comment-text"></p>
+        <div class="btn-wrapper">
+            <button id="yesBtn">HELL YEAAA!</button>
+            <button id="noBtn">Ayaw ko</button>
+        </div>
+    </div>
+
+    <div id="success-view" class="hidden">
+        <div id="typewriter-text"></div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalView = document.getElementById('proposal-view');
+        const successView = document.getElementById('success-view');
+        const commentText = document.getElementById('comment-text');
+        const typewriterElement = document.getElementById('typewriter-text');
+
+        let yesScale = 1;
+        let noCount = 0;
+
+        const messages = [" LAH AYAW?!?!? ", "Sige na :<", "Tapon ko to", "PLEASEEEEE", "Parang hindi twin eh ", "Sugod ako jan sa canlubang imall?!?!?"];
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerHTML = Math.random() > 0.5 ? '⚡' : '❤️';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 4000);
+        }
+        setInterval(createParticle, 300);
+
+        function growSunflower() {
+            const container = document.createElement('div');
+            container.classList.add('sunflower');
+            container.innerHTML = `<svg class="flower-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="16" fill="black" stroke="var(--neon-green)" stroke-width="2"/><g fill="var(--neon-green)">${Array.from({length: 12}, (_, i) => `<ellipse cx="50" cy="22" rx="10" ry="22" transform="rotate(${i * 30} 50 50)" />`).join('')}</g></svg><div class="stem" style="height: ${Math.floor(Math.random() * 250 + 150)}px;"></div>`;
+            container.style.left = Math.random() * 95 + 'vw';
+            document.body.appendChild(container);
+            setTimeout(() => { container.style.bottom = '0px'; }, 100);
+        }
+
+        function moveNoButton() {
+            commentText.innerText = messages[Math.min(noCount, messages.length - 1)];
+            noCount++;
+            
+            const newSpeed = Math.max(0.3, 3 - (noCount * 0.4));
+            document.documentElement.style.setProperty('--pulse-speed', newSpeed + 's');
+
+            noBtn.style.position = 'fixed';
+            let overlap = true;
+            let newX, newY;
+            while (overlap) {
+                const yesRect = yesBtn.getBoundingClientRect();
+                newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+                newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+                const noRect = { left: newX, top: newY, right: newX + noBtn.offsetWidth, bottom: newY + noBtn.offsetHeight };
+                if (!(noRect.right < yesRect.left - 60 || noRect.left > yesRect.right + 60 || noRect.bottom < yesRect.top - 60 || noRect.top > yesRect.bottom + 60)) continue;
+                overlap = false;
+            }
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            yesScale += 0.45;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        noBtn.addEventListener('click', moveNoButton);
+        noBtn.addEventListener('mouseover', () => { if(noCount > 0) moveNoButton(); });
+
+        yesBtn.addEventListener('click', () => {
+            proposalView.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            
+            document.getElementById('bg-heart-container').style.opacity = '0.04';
+            document.documentElement.style.setProperty('--pulse-speed', '4s'); 
+
+            successView.classList.remove('hidden');
+            const message = "Yay! You won't regret it twin i'll be your Valentine's date forever! I miss you so much, That's a date then! 🥰⚡ HELLL YEAAAAAA";
+            let i = 0;
+            function type() { if (i < message.length) { typewriterElement.innerHTML += message.charAt(i); i++; setTimeout(type, 40); } }
+            type();
+            for(let j = 0; j < 25; j++) setTimeout(growSunflower, j * 150);
+            confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 }, colors: ['#39FF14', '#ff003c', '#ffffff'] });
+        });
+    </script>
+</body>
+</html>
